@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Laraib | 2026</title>
+    <style>
+        /* BASE STYLES & VARIABLES */
+        :root {
+            --bg: #0a0b1e;
+            --text: #f4e4bc;
+            --accent: #d4af37;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-serif: 'Georgia', 'Playfair Display', serif;
+            --glow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .light-mode {
+            --bg: #fffcf2;
+            --text: #432818;
+            --accent: #99582a;
+            --card-bg: rgba(0, 0, 0, 0.03);
+            --glow: 0 0 15px rgba(153, 88, 42, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Controlled by JS for page transitions */
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* DECORATIONS (CSS ONLY) */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); box-shadow: var(--glow); }
+        }
+
+        .moon {
+            position: fixed;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: -15px 10px 0 0 var(--accent);
+            transform: rotate(-20deg);
+            animation: float 6s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-20deg); }
+            50% { transform: translateY(-20px) rotate(-15deg); }
+        }
+
+        /* PAGE SYSTEM */
+        section {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        section.active {
+            display: flex;
+            animation: fadeIn 1.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-shadow: var(--glow);
+        }
+
+        p {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            max-width: 700px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* BUTTONS */
+        .btn-container {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text);
+            padding: 12px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            outline: none;
+        }
+
+        button:hover {
+            background: var(--accent);
+            color: var(--bg);
+            box-shadow: var(--glow);
+            transform: scale(1.05);
+        }
+
+        .mode-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            font-size: 0.8rem;
+            padding: 8px 15px;
+        }
+
+        /* LISTS */
+        .stylish-list {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .stylish-list li {
+            margin: 15px 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .stylish-list li::before {
+            content: "✦";
+            color: var(--accent);
+            margin-right: 15px;
+        }
+
+        /* SURPRISE BOXES */
+        .surprise-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px dashed var(--accent);
+            background: var(--card-bg);
+            border-radius: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+    <div class="moon"></div>
+
+    <button class="mode-toggle" onclick="toggleMode()">🌙 / ☀️ Switch Mode</button>
+
+    <!-- PAGE 1: GRAND OPENING -->
+    <section id="page1" class="active">
+        <h1>Eid Mubarak 2026,<br><span style="color: var(--accent)">Laraib Shoukat</span> 🌙</h1>
+        <p>A journey created just for you, to celebrate the most beautiful person in my world.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(2)">Start This Journey →</button>
+        </div>
+    </section>
+
+    <!-- PAGE 2: CHAND RAAT -->
+    <section id="page2">
+        <h1>The Chand Raat Vibe ✨</h1>
+        <p>As the new moon graces the sky, my heart starts dancing. Just like the world waits for the Eid moon, I find myself waiting for the moment I can tell you how much you matter.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(1)">Back</button>
+            <button onclick="nextPage(3)">Continue</button>
+        </div>
+    </section>
+
+    <!-- PAGE 3: YOU & THE MOON -->
+    <section id="page3">
+        <h1>You & The Moon 🌙</h1>
+        <p>People look at the sky to see the Eid moon, but I look at you. <br>To me, you are the light that never fades, the crescent that completes my universe.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(2)">Back</button>
+            <button onclick="nextPage(4)">Next</button>
+        </div>
+    </section>
+
+    <!-- PAGE 4: HEART SPEAKS -->
+    <section id="page4">
+        <h1>My Heart Speaks ❤️</h1>
+        <p>Laraib, every beat of my heart echoes your name. On this blessed day, I want you to know that you're not just a part of my life—you ARE my life.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(3)">Back</button>
+            <button onclick="nextPage(5)">Read More</button>
+        </div>
+    </section>
+
+    <!-- PAGE 5: MEANING -->
+    <section id="page5">
+        <h1>What You Mean to Me</h1>
+        <p>You are the peace in my chaos, the smile in my sadness, and the prayer that God finally answered. Being with you feels like a permanent Eid celebration.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(4)">Back</button>
+            <button onclick="nextPage(6)">Memories</button>
+        </div>
+    </section>
+
+    <!-- PAGE 6: MEMORIES -->
+    <section id="page6">
+        <h1>Beautiful Memories 📖</h1>
+        <p>From our first conversation to this very moment in 2026, every second with you is a treasure. We've built a world of our own, filled with laughter and pure love.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(5)">Back</button>
+            <button onclick="nextPage(7)">I Love...</button>
+        </div>
+    </section>
+
+    <!-- PAGE 7: THINGS I LOVE -->
+    <section id="page7">
+        <h1>Things I Love About You</h1>
+        <ul class="stylish-list">
+            <li>The way your eyes sparkle when you're happy.</li>
+            <li>The kindness you show to everyone around you.</li>
+            <li>How you make me feel like the luckiest man alive.</li>
+            <li>Your strength, your grace, and your soul.</li>
+            <li>The way you say my name.</li>
+        </ul>
+        <div class="btn-container">
+            <button onclick="nextPage(6)">Back</button>
+            <button onclick="nextPage(8)">Next</button>
+        </div>
+    </section>
+
+    <!-- PAGE 8: SMILE -->
+    <section id="page8">
+        <h1>Your Radiant Smile ☀️</h1>
+        <p>Your smile is more powerful than any light. It brightens my darkest days and makes the world seem perfect, even if just for a moment.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(7)">Back</button>
+            <button onclick="nextPage(9)">My Prayers</button>
+        </div>
+    </section>
+
+    <!-- PAGE 9: DUAS -->
+    <section id="page9">
+        <h1>My Duas For You 🤲</h1>
+        <p>May Allah shower you with infinite happiness. May your path be paved with gold, your heart always be at peace, and may we celebrate every Eid together forever.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(8)">Back</button>
+            <button onclick="nextPage(10)">Happiness</button>
+        </div>
+    </section>
+
+    <!-- PAGE 10: EID HAPPINESS -->
+    <section id="page10">
+        <h1>Pure Eid Joy 🎈</h1>
+        <p>Can you feel the magic in the air? That's the joy of Eid, but for me, it's the joy of having you as mine. Let's make this day unforgettable.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(9)">Back</button>
+            <button onclick="nextPage(11)">Our Future</button>
+        </div>
+    </section>
+
+    <!-- PAGE 11: FUTURE -->
+    <section id="page11">
+        <h1>Future Dreams 🥂</h1>
+        <p>I see us years from now, still holding hands, still looking at the Eid moon together, still deeply in love. You are my forever and always.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(10)">Back</button>
+            <button onclick="nextPage(12)">The Peak</button>
+        </div>
+    </section>
+
+    <!-- PAGE 12: EMOTIONAL PEAK -->
+    <section id="page12">
+        <h1>Laraib, My Love...</h1>
+        <p>There aren't enough words in any language to describe the depth of my feelings for you. You are my soulmate, my best friend, and my queen.</p>
+        <div class="btn-container">
+            <button onclick="nextPage(11)">Back</button>
+            <button onclick="nextPage(13)">A Surprise?</button>
+        </div>
+    </section>
+
+    <!-- PAGE 13: SURPRISE START -->
+    <section id="page13">
+        <h1>Something Special 💌</h1>
+        <p>I have a small secret hidden for you...</p>
+        <div class="btn-container">
+            <button onclick="showSurprise('surp1')">Click to Reveal ✨</button>
+        </div>
+        <div id="surp1" class="surprise-box">
+            <p>"In every universe, in every timeline, I would always choose you, Laraib."</p>
+            <button style="margin-top:20px" onclick="nextPage(14)">One More? ✨</button>
+        </div>
+    </section>
+
+    <!-- PAGE 14: SURPRISE 2 -->
+    <section id="page14">
+        <h1>The Second Secret 🌷</h1>
+        <p>Wait, there's more...</p>
+        <div class="btn-container">
+            <button onclick="showSurprise('surp2')">Reveal Final Secret ✨</button>
+        </div>
+        <div id="surp2" class="surprise-box">
+            <p>"You are the answer to every prayer I ever made. Thank you for being you."</p>
+            <button style="margin-top:20px" onclick="nextPage(15)">The Final Message</button>
+        </div>
+    </section>
+
+    <!-- PAGE 15: FINAL -->
+    <section id="page15">
+        <h1>Eid Mubarak, My Love 💖</h1>
+        <p style="font-style: italic;">"May this Eid bring you as much light as you have brought into my life."</p>
+        <br>
+        <h2 style="font-family: var(--font-serif); color: var(--accent);">Laraib Shoukat</h2>
+        <p>Forever Yours,</p>
+        <h3 style="letter-spacing: 3px;">Muhammad Awais</h3>
+        
+        <div class="btn-container">
+            <button onclick="nextPage(1)">Replay Journey ↺</button>
+        </div>
+    </section>
+
+    <script>
+        // PAGE NAVIGATION
+        function nextPage(pageNumber) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            // Show target section
+            const target = document.getElementById('page' + pageNumber);
+            target.classList.add('active');
+            
+            // Scroll to top of section
+            target.scrollTop = 0;
+        }
+
+        // DARK/LIGHT MODE
+        function toggleMode() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        // SURPRISE REVEAL
+        function showSurprise(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // STAR GENERATOR
+        function createStars() {
+            const container = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 3;
+                
+                // Random delay for animation
+                const delay = Math.random() * 5;
+                
+                star.style.left = x + '%';
+                star.style.top = y + '%';
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDelay = delay + 's';
+                
+                container.appendChild(star);
+            }
+        }
+
+        // Initialize stars on load
+        window.onload = createStars;
+    </script>
+</body>
+</html>
